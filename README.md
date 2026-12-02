@@ -92,3 +92,16 @@ python3 savings_growth.py
 ```
 
 4. Enter the first value, second value, and month number when prompted.
+
+## Repository Structure
+
+```text
+savings-growth/
+├── .gitignore
+├── README.md
+├── savings_growth.py
+└── report/
+    ├── algorithm.md
+    ├── problem_statement.md
+    └── test_cases.md
+```
