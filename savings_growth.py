@@ -19,11 +19,14 @@ def iterative_growth(first, second, n):
     if n >= 2:
         sequence.append(second)
 
+    updates = 0
+
     for i in range(2, n):
         next_value = sequence[i - 1] + sequence[i - 2]
         sequence.append(next_value)
+        updates = updates + 1
 
-    return sequence
+    return sequence, updates
 
 
 print("SAVINGS GROWTH AND FIBONACCI COMPARISON")
@@ -33,9 +36,10 @@ second = int(input("Enter second value: "))
 n = int(input("Enter month number: "))
 
 recursive_result, calls = recursive_growth(first, second, n)
-sequence = iterative_growth(first, second, n)
+sequence, updates = iterative_growth(first, second, n)
 
 print("Sequence:", sequence)
 print("Recursive nth value:", recursive_result)
 print("Iterative nth value:", sequence[n - 1])
 print("Recursive function calls:", calls)
+print("Iterative updates:", updates)
