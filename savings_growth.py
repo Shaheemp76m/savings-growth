@@ -13,6 +13,10 @@ def iterative_growth(first, second, n):
     if n >= 2:
         sequence.append(second)
 
+    for i in range(2, n):
+        next_value = sequence[i - 1] + sequence[i - 2]
+        sequence.append(next_value)
+
     return sequence
 
 
@@ -27,3 +31,4 @@ sequence = iterative_growth(first, second, n)
 
 print("Sequence:", sequence)
 print("Recursive nth value:", recursive_result)
+print("Iterative nth value:", sequence[n - 1])
