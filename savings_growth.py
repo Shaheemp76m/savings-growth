@@ -38,8 +38,14 @@ n = int(input("Enter month number: "))
 recursive_result, calls = recursive_growth(first, second, n)
 sequence, updates = iterative_growth(first, second, n)
 
+print("\n--- RESULTS ---")
 print("Sequence:", sequence)
 print("Recursive nth value:", recursive_result)
 print("Iterative nth value:", sequence[n - 1])
+
+print("\n--- PERFORMANCE COMPARISON ---")
 print("Recursive function calls:", calls)
 print("Iterative updates:", updates)
+
+print("\nBoth methods agree:",
+      recursive_result == sequence[n - 1])
