@@ -1,10 +1,16 @@
 def recursive_growth(first, second, n):
     if n == 1:
-        return first
+        return first, 1
     elif n == 2:
-        return second
+        return second, 1
     else:
-        return recursive_growth(first, second, n - 1) + recursive_growth(first, second, n - 2)
+        value1, calls1 = recursive_growth(first, second, n - 1)
+        value2, calls2 = recursive_growth(first, second, n - 2)
+
+        value = value1 + value2
+        calls = calls1 + calls2 + 1
+
+        return value, calls
 
 
 def iterative_growth(first, second, n):
@@ -26,9 +32,10 @@ first = int(input("Enter first value: "))
 second = int(input("Enter second value: "))
 n = int(input("Enter month number: "))
 
-recursive_result = recursive_growth(first, second, n)
+recursive_result, calls = recursive_growth(first, second, n)
 sequence = iterative_growth(first, second, n)
 
 print("Sequence:", sequence)
 print("Recursive nth value:", recursive_result)
 print("Iterative nth value:", sequence[n - 1])
+print("Recursive function calls:", calls)
